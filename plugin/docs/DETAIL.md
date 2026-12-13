@@ -15,7 +15,7 @@ A read-only billing panel at the sidebar foot. It prices every model call in 元
 | 今日扣费 / Today | Money owed for calls made since local midnight, with the token volume and call count underneath. |
 | 近 7 日扣费 / Last 7 days | The same over the last seven local days. |
 | 今日 token / 近 7 日 token | Token volume behind those amounts. |
-| 每日扣费 / Daily spend | One stacked bar per day, split by billing channel. Hover a bar for the exact amount, tokens and calls. |
+| 每日扣费 / Daily spend | One stacked bar per day, split by billing channel. Amounts are not printed on the plot: hovering a bar reveals that day's spend with its tokens and calls, and the line above the chart states the peak, the low and how many days carried spend. |
 | 按通道 / By channel | One row per channel: amount, share, calls, today's amount, models used. |
 | 按模型 / By model | Amount per model, with tokens, calls and the channel it ran on. A model with no published rate reads `—` and is excluded from the money. |
 | Footer | Account balance and bonus, plus the billing-details link. |

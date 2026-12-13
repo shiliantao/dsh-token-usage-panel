@@ -53,9 +53,14 @@ window.__ModuleLoader__.load({
 .dsu-chart { position: relative; display: flex; align-items: flex-start; gap: 4px; height: 96px; }
 .dsu-grid { position: absolute; top: 0; left: 0; right: 0; height: 72px; pointer-events: none; }
 .dsu-grid-base { position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid var(--dsw-alias-border-l2); }
-.dsu-grid-line { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--dsw-alias-border-l1); }
-.dsu-grid-line i { position: absolute; right: 0; bottom: 1px; padding: 0 0 0 4px; background: var(--dsw-specific-menu); color: var(--dsw-alias-label-tertiary); font-style: normal; font-size: 9px; line-height: 11px; font-variant-numeric: tabular-nums; }
-.dsu-slot { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dsu-slot { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dsu-tip { position: absolute; bottom: 78px; display: flex; flex-direction: column; gap: 1px; padding: 4px 7px; border-radius: 8px; background: var(--dsw-alias-bg-overlay); border: 1px solid var(--dsw-alias-border-l1); box-shadow: var(--dsw-elevation-prominent); opacity: 0; pointer-events: none; transition: opacity .1s ease; white-space: nowrap; z-index: 2; }
+.dsu-tip b { font-size: 12px; line-height: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dsu-tip i { font-style: normal; color: var(--dsw-alias-label-tertiary); font-size: 10px; line-height: 13px; font-variant-numeric: tabular-nums; }
+.dsu-slot:hover .dsu-tip, .dsu-slot:focus-within .dsu-tip { opacity: 1; }
+.dsu-slot[data-align='left'] .dsu-tip { left: 0; }
+.dsu-slot[data-align='center'] .dsu-tip { left: 50%; transform: translateX(-50%); }
+.dsu-slot[data-align='right'] .dsu-tip { right: 0; }
 .dsu-bar-wrap { width: 100%; height: 72px; display: flex; align-items: flex-end; }
 .dsu-bar { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; border-radius: 2px; overflow: hidden; }
 .dsu-seg { display: block; width: 100%; min-height: 2px; }
@@ -108,6 +113,7 @@ window.__ModuleLoader__.load({
       'chart.title': '每日扣费',
       'chart.aria': '每日扣费柱状图',
       'chart.tooltip': '{date} · {cost} · {tokens} tok · {calls} 次',
+      'chart.tipMeta': '{date} · {tokens} tok · {calls} 次',
       'chart.summary': '最高 {peak} · 最低 {low} · {days} 天有扣费',
       'channels.title': '按通道',
       'channel.account': '账户端',
@@ -161,6 +167,7 @@ window.__ModuleLoader__.load({
       'chart.title': 'Daily spend',
       'chart.aria': 'Daily spend bars',
       'chart.tooltip': '{date} · {cost} · {tokens} tok · {calls} calls',
+      'chart.tipMeta': '{date} · {tokens} tok · {calls} calls',
       'chart.summary': 'Peak {peak} · low {low} · {days} days',
       'channels.title': 'By channel',
       'channel.account': 'Account',
@@ -294,25 +301,31 @@ window.__ModuleLoader__.load({
           : null,
         h('div', { className: 'dsu-chart', role: 'img', 'aria-label': t('chart.aria') },
           h('div', { className: 'dsu-grid', 'aria-hidden': true },
-            h('span', { className: 'dsu-grid-base', key: 'base' }),
-            [1, 0.5].map(fraction => h('span', {
-              key: fraction,
-              className: 'dsu-grid-line',
-              style: { bottom: `${fraction * 100}%` },
-            }, h('i', null, formatMoney(max * fraction))))),
-          days.map((day) => {
+            h('span', { className: 'dsu-grid-base', key: 'base' })),
+          days.map((day, index) => {
             const channels = day.channels ?? {}
+            const label = t('chart.tooltip', {
+              date: day.key,
+              cost: formatMoney(day.cost),
+              tokens: formatTokens(day.tokens),
+              calls: String(day.calls),
+            })
             return h('div', {
               key: day.key,
               className: 'dsu-slot',
               'data-today': day.key === todayKey || undefined,
-              title: t('chart.tooltip', {
-                date: day.key,
-                cost: formatMoney(day.cost),
+              'data-align': index < 3 ? 'left' : index > days.length - 4 ? 'right' : 'center',
+              'aria-label': label,
+            },
+            // The amount is a hover readout, never a permanent label: a value
+            // printed over the plot collides with tall bars.
+            h('span', { className: 'dsu-tip', 'aria-hidden': true },
+              h('b', null, formatMoney(day.cost)),
+              h('i', null, t('chart.tipMeta', {
+                date: day.key.slice(5),
                 tokens: formatTokens(day.tokens),
                 calls: String(day.calls),
-              }),
-            },
+              }))),
             h('div', { className: 'dsu-bar-wrap' },
               day.cost <= 0
                 ? null
