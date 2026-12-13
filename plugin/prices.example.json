@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-13",
+  "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+  "holidays": [],
+  "prices": {
+    "deepseek-flash": { "hit": [0.04, 0.02], "miss": [2, 1], "out": [8, 4] },
+    "deepseek-v4-pro": { "hit": [0.30, 0.15], "miss": [9, 4.5], "out": [27, 13.5] }
+  }
+}

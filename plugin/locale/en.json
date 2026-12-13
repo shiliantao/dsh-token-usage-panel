@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "API spend",
+    "description": "A billing window at the sidebar foot: it prices every call with the official DeepSeek rate table and shows today's and the last 7 days' spend, split across the account route and the API-key route. Cache-hit, cache-miss and output rates are applied separately, and peak/off-peak is decided from the request time in Beijing time; a prices.json beside the plugin overrides rates or adds statutory holidays.",
+    "detail": "docs/DETAIL.md"
+  }
+}

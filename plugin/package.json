@@ -1,0 +1,44 @@
+{
+  "name": "dsh-api-usage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API usage panel for DeepSeek Harness: daily token usage, model split, cache hit rate and account balance.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "prices.json",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shiliantao/dsh-token-usage-panel.git"
+  },
+  "homepage": "https://github.com/shiliantao/dsh-token-usage-panel",
+  "bugs": {
+    "url": "https://github.com/shiliantao/dsh-token-usage-panel/issues"
+  }
+}
